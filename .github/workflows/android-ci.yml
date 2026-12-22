@@ -3,8 +3,12 @@ name: RepUnlock Android CI
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build-and-test:
@@ -20,8 +24,17 @@ jobs:
         run: ./gradlew :shared:jvmTest :app:testDebugUnitTest
       - name: Build Release APK
         run: ./gradlew :app:assembleRelease
+      - name: Rename Release APK
+        run: cp app/build/outputs/apk/release/app-release.apk RepUnlock-v1.0.0.apk
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: RepUnlock-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: RepUnlock-v1.0.0.apk
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: RepUnlock ${{ github.ref_name }}
+          body: Signed offline-ready APK bundling all 158 3D exercises, MediaPipe PoseLandmarker AI rep counter, guided workout player, custom builder, and streak/gear unlock vault.
+          files: RepUnlock-v1.0.0.apk
