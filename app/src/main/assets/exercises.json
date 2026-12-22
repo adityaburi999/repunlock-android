@@ -1,0 +1,6922 @@
+{
+  "version": "1.0.0",
+  "studio": {
+    "background_hex": "#FFFFFF",
+    "resolution": "1280x720",
+    "fps": 30,
+    "rig_default": "procedural_anatomical_v1"
+  },
+  "exercises": [
+    {
+      "id": "bodyweight_squat",
+      "name": "Bodyweight Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 105,
+        "hip_flex_deg": 95,
+        "torso_lean_deg": 15,
+        "arms_forward": true,
+        "hands_behind_head": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Keep chest proud and spine neutral throughout.",
+        "Track knees over middle toes without caving in.",
+        "Drive through mid-foot and heels to stand tall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "sumo_squat",
+      "name": "Sumo Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "adductors",
+        "glutes",
+        "quadriceps"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.54,
+        "knee_flex_deg": 105,
+        "hip_flex_deg": 90,
+        "torso_lean_deg": 12,
+        "arms_forward": true,
+        "hands_behind_head": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Take a wide stance with toes angled 45 degrees out.",
+        "Push knees outward in line with toes.",
+        "Squeeze glutes hard at the top of each rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "narrow_squat",
+      "name": "Narrow Stance Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.2,
+        "knee_flex_deg": 100,
+        "hip_flex_deg": 95,
+        "torso_lean_deg": 18,
+        "arms_forward": true,
+        "hands_behind_head": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Place feet hip-width or narrower, toes forward.",
+        "Allow knees to travel slightly forward over toes.",
+        "Keep heels planted flat on the floor."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 100,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "pulse_squat",
+      "name": "Pulse Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 105,
+        "hip_flex_deg": 90,
+        "torso_lean_deg": 16,
+        "arms_forward": true,
+        "hands_behind_head": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.6,
+          "concentric": 0.8,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.6,
+      "form_cues": [
+        "Lower into the bottom half of your squat.",
+        "Maintain constant tension without locking knees.",
+        "Keep torso upright and core braced."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 90,
+        "up_deg": 135,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "pause_squat",
+      "name": "3-Second Pause Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "core"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 108,
+        "hip_flex_deg": 98,
+        "torso_lean_deg": 15,
+        "arms_forward": true,
+        "hands_behind_head": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 1.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.0,
+      "form_cues": [
+        "Control the descent for a smooth 2-second count.",
+        "Hold the bottom position without relaxing your core.",
+        "Explode upward while keeping heels grounded."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "prisoner_squat",
+      "name": "Prisoner Squat",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "upper_back"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 102,
+        "hip_flex_deg": 92,
+        "torso_lean_deg": 12,
+        "arms_forward": false,
+        "hands_behind_head": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Interlace fingers lightly behind your head.",
+        "Pull elbows back to keep your chest open.",
+        "Sit hips back and down to parallel."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "forward_lunge_left",
+      "name": "Forward Lunge (Left)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.72,
+        "direction": "forward",
+        "knee_flex_deg": 92,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "forward_lunge_right",
+      "name": "Forward Lunge (Right)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "right",
+        "stride_length": 0.72,
+        "direction": "forward",
+        "knee_flex_deg": 92,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "reverse_lunge_left",
+      "name": "Reverse Lunge (Left)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.7,
+        "direction": "reverse",
+        "knee_flex_deg": 92,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "reverse_lunge_right",
+      "name": "Reverse Lunge (Right)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "right",
+        "stride_length": 0.7,
+        "direction": "reverse",
+        "knee_flex_deg": 92,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "split_squat_left",
+      "name": "Static Split Squat (Left)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.68,
+        "direction": "forward",
+        "knee_flex_deg": 95,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "split_squat_right",
+      "name": "Static Split Squat (Right)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "right",
+        "stride_length": 0.68,
+        "direction": "forward",
+        "knee_flex_deg": 95,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "curtsy_lunge",
+      "name": "Curtsy Lunge",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "glute_medius",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.62,
+        "direction": "reverse",
+        "knee_flex_deg": 88,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "side_lunge_left",
+      "name": "Lateral Lunge (Left)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "adductors",
+        "glutes",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.65,
+        "direction": "lateral",
+        "knee_flex_deg": 90,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "side_lunge_right",
+      "name": "Lateral Lunge (Right)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "adductors",
+        "glutes",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "right",
+        "stride_length": 0.65,
+        "direction": "lateral",
+        "knee_flex_deg": 90,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Keep front shin near vertical at the bottom.",
+        "Lower back knee smoothly toward the floor without slamming.",
+        "Drive through the front heel to return to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 95,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Glute Bridge",
+      "category": "Lower Body",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "glute_bridge",
+        "side": "bilateral",
+        "hip_hinge_deg": 65,
+        "floor_supine": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Hinge at the hips rather than rounding the lower back.",
+        "Engage glutes and hamstrings at peak contraction.",
+        "Control the lowering phase with steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 150,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "single_leg_glute_bridge_left",
+      "name": "Single-Leg Glute Bridge (Left)",
+      "category": "Lower Body",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "single_leg_glute_bridge_left",
+        "side": "left",
+        "hip_hinge_deg": 65,
+        "floor_supine": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Hinge at the hips rather than rounding the lower back.",
+        "Engage glutes and hamstrings at peak contraction.",
+        "Control the lowering phase with steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 150,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "good_morning",
+      "name": "Bodyweight Good Morning",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "erector_spinae",
+        "glutes"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "good_morning",
+        "side": "bilateral",
+        "hip_hinge_deg": 75,
+        "floor_supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Hinge at the hips rather than rounding the lower back.",
+        "Engage glutes and hamstrings at peak contraction.",
+        "Control the lowering phase with steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "single_leg_rdl_left",
+      "name": "Single-Leg RDL (Left)",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "glutes",
+        "balance"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "single_leg_rdl_left",
+        "side": "left",
+        "hip_hinge_deg": 75,
+        "floor_supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Hinge at the hips rather than rounding the lower back.",
+        "Engage glutes and hamstrings at peak contraction.",
+        "Control the lowering phase with steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 150,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "standing_calf_raise",
+      "name": "Standing Calf Raise",
+      "category": "Lower Body",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "gastrocnemius",
+        "soleus"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "standing_calf_raise",
+        "side": "bilateral",
+        "hip_hinge_deg": 35,
+        "floor_supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.4,
+          "concentric": 0.9,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.6,
+      "form_cues": [
+        "Hinge at the hips rather than rounding the lower back.",
+        "Engage glutes and hamstrings at peak contraction.",
+        "Control the lowering phase with steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 150,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "standard_pushup",
+      "name": "Standard Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "triceps",
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "standard_pushup",
+        "grip_width": 0.56,
+        "elbow_flex_deg": 95,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "wide_pushup",
+      "name": "Wide-Grip Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "chest",
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "wide_pushup",
+        "grip_width": 0.76,
+        "elbow_flex_deg": 95,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "diamond_pushup",
+      "name": "Diamond Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps",
+        "inner_chest"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "diamond_pushup",
+        "grip_width": 0.22,
+        "elbow_flex_deg": 100,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "knee_pushup",
+      "name": "Knee Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "knee_pushup",
+        "grip_width": 0.54,
+        "elbow_flex_deg": 95,
+        "knees_down": true,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "tempo_pushup",
+      "name": "Slow Tempo Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "triceps",
+        "core"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "tempo_pushup",
+        "grip_width": 0.56,
+        "elbow_flex_deg": 98,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 2.2,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.0,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "pike_pushup",
+      "name": "Pike Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "pike_pushup",
+        "grip_width": 0.54,
+        "elbow_flex_deg": 95,
+        "knees_down": false,
+        "pike_angle": 65,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "bench_tricep_dip",
+      "name": "Bench Tricep Dip",
+      "category": "Upper Body Push",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps",
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "bench_tricep_dip",
+        "grip_width": 0.52,
+        "elbow_flex_deg": 90,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "decline_pushup",
+      "name": "Bench Decline Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "upper_chest",
+        "shoulders",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "decline_pushup",
+        "grip_width": 0.56,
+        "elbow_flex_deg": 95,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "incline_pushup",
+      "name": "Bench Incline Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_chest",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "incline_pushup",
+        "grip_width": 0.56,
+        "elbow_flex_deg": 95,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "scapular_pushup",
+      "name": "Scapular Push-Up",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "serratus_anterior",
+        "shoulders"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "scapular_pushup",
+        "grip_width": 0.56,
+        "elbow_flex_deg": 15,
+        "knees_down": false,
+        "pike_angle": 0,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.7,
+      "form_cues": [
+        "Maintain a rigid plank line from head to heels.",
+        "Keep elbows angled ~45 degrees from your torso.",
+        "Press the floor away until arms are fully extended."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "overhead_arm_press",
+      "name": "Bodyweight Overhead Press",
+      "category": "Upper Body Push",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "shoulders",
+        "upper_traps"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "overhead_arm_press",
+        "grip_width": 0.56,
+        "shoulder_elev_deg": 170,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.7,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "arnold_press_bw",
+      "name": "Bodyweight Arnold Press",
+      "category": "Upper Body Push",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "anterior_deltoid",
+        "lateral_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "arnold_press_bw",
+        "grip_width": 0.48,
+        "shoulder_elev_deg": 170,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "lateral_arm_raise_bw",
+      "name": "Bodyweight Lateral Raise",
+      "category": "Upper Body Push",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "lateral_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "lateral_arm_raise_bw",
+        "grip_width": 0.85,
+        "shoulder_elev_deg": 90,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "front_arm_raise_bw",
+      "name": "Bodyweight Front Raise",
+      "category": "Upper Body Push",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "front_arm_raise_bw",
+        "grip_width": 0.45,
+        "shoulder_elev_deg": 90,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "y_t_w_raise",
+      "name": "Standing Y-T-W Raise",
+      "category": "Upper Body Push",
+      "equipment": "none",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "lower_traps"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "y_t_w_raise",
+        "grip_width": 0.7,
+        "shoulder_elev_deg": 145,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "shoulder_tap_plank",
+      "name": "Plank Shoulder Tap",
+      "category": "Upper Body Push",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "core",
+        "shoulders"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "shoulder_tap_plank",
+        "grip_width": 0.54,
+        "shoulder_elev_deg": 120,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.4,
+      "form_cues": [
+        "Brace your abs to avoid arching your lower back.",
+        "Keep shoulders packed down away from your ears.",
+        "Lower under full control back to start."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "shoulder",
+          "elbow"
+        ],
+        "down_deg": 45,
+        "up_deg": 155,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "superman_pull",
+      "name": "Superman Lat Pull",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "erector_spinae",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "superman_pull",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "prone_y_raise",
+      "name": "Prone Floor Y-Raise",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_traps",
+        "rear_deltoid"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "prone_y_raise",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "prone_t_raise",
+      "name": "Prone Floor T-Raise",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "rhomboids",
+        "rear_deltoid"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "prone_t_raise",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "prone_w_row",
+      "name": "Prone Floor W-Row",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "mid_back",
+        "external_rotators"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "prone_w_row",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "snow_angel_prone",
+      "name": "Prone Reverse Snow Angel",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "lats",
+        "traps"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "snow_angel_prone",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.3,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "standing_back_squeeze",
+      "name": "Standing Scapular Squeeze",
+      "category": "Upper Body Pull",
+      "equipment": "none",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "rhomboids",
+        "mid_traps"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "standing_back_squeeze",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.1,
+          "hold": 0.5,
+          "concentric": 0.9,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "bent_over_arm_row",
+      "name": "Bent-Over Bodyweight Row",
+      "category": "Upper Body Pull",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "bent_over_arm_row",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "rear_delt_fly_bw",
+      "name": "Bent-Over Rear Delt Fly",
+      "category": "Upper Body Pull",
+      "equipment": "none",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "rear_delt_fly_bw",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "face_pull_bw",
+      "name": "Bodyweight Face Pull",
+      "category": "Upper Body Pull",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "rotator_cuff"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "face_pull_bw",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "wall_angel",
+      "name": "Standing Back Wall Angel",
+      "category": "Upper Body Pull",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "lower_traps",
+        "thoracic_extensors"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "wall_angel",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "swimmer_back_ext",
+      "name": "Floor Swimmer Extension",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "erector_spinae",
+        "lats"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "swimmer_back_ext",
+        "floor_prone": true,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "reverse_plank_row",
+      "name": "Tabletop Reverse Pull",
+      "category": "Upper Body Pull",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rear_deltoid",
+        "glutes",
+        "hamstrings"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "reverse_plank_row",
+        "floor_prone": false,
+        "elbow_flex_deg": 95,
+        "scapular_retract": true,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Initiate each rep by squeezing shoulder blades together.",
+        "Keep neck neutral and gaze toward the floor.",
+        "Pause briefly at peak contraction."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 85,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "forearm_plank",
+      "name": "Forearm Plank",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "transverse_abdominis",
+        "rectus_abdominis"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "forearm_plank",
+        "forearms": true,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.5,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.5,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "high_plank",
+      "name": "High Plank",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "shoulders"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "high_plank",
+        "forearms": false,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.5,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.5,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "side_plank_left",
+      "name": "Side Plank (Left)",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "glute_medius"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "side_plank_left",
+        "forearms": false,
+        "side_plank": true,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.5,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.5,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "side_plank_right",
+      "name": "Side Plank (Right)",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "glute_medius"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "side_plank_right",
+        "forearms": false,
+        "side_plank": true,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.5,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.5,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "plank_saw",
+      "name": "Body Saw Plank",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis",
+        "serratus"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "plank_saw",
+        "forearms": true,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "plank_hip_dip",
+      "name": "Plank Hip Dip",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "core"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "plank_hip_dip",
+        "forearms": true,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.1,
+          "hold": 0.2,
+          "concentric": 1.1,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.6,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "plank_up_down",
+      "name": "Plank Up-Down",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "triceps",
+        "shoulders"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "plank_up_down",
+        "forearms": false,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.2,
+          "concentric": 1.2,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "hollow_body_hold",
+      "name": "Hollow Body Hold",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis",
+        "hip_flexors"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "hollow_body_hold",
+        "forearms": false,
+        "side_plank": false,
+        "supine": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.5,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.5,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "bird_dog_left",
+      "name": "Bird Dog (Left)",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "erector_spinae",
+        "glutes"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "bird_dog_left",
+        "forearms": false,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.6,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "bird_dog_right",
+      "name": "Bird Dog (Right)",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "erector_spinae",
+        "glutes"
+      ],
+      "animation_template": "plank_isometric",
+      "pose_params": {
+        "variant": "bird_dog_right",
+        "forearms": false,
+        "side_plank": false,
+        "supine": false,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.6,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Tuck ribs down toward your pelvis to engage deep core.",
+        "Squeeze glutes and quads to prevent lower-back sag.",
+        "Breathe steadily behind a braced abdominal wall."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "ankle"
+        ],
+        "down_deg": 165,
+        "up_deg": 180,
+        "hysteresis_deg": 5,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "crunch",
+      "name": "Abdominal Crunch",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "crunch",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "bicycle_crunch",
+      "name": "Bicycle Crunch",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "rectus_abdominis"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "bicycle_crunch",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.4,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "reverse_crunch",
+      "name": "Reverse Crunch",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_abs"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "reverse_crunch",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "russian_twist",
+      "name": "Russian Twist",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "core"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "russian_twist",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.4,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "leg_raise",
+      "name": "Lying Leg Raise",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_abs",
+        "hip_flexors"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "leg_raise",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 75,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "flutter_kicks",
+      "name": "Flutter Kicks",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_abs",
+        "hip_flexors"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "flutter_kicks",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.8,
+          "hold": 0.1,
+          "concentric": 0.8,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.8,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "v_up",
+      "name": "V-Up",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis",
+        "hip_flexors"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "v_up",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 75,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dead_bug",
+      "name": "Dead Bug",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "transverse_abdominis",
+        "core"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "dead_bug",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "sit_up",
+      "name": "Full Sit-Up",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis",
+        "hip_flexors"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "sit_up",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.2,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "heel_touch",
+      "name": "Alternating Heel Touch",
+      "category": "Bodyweight Core",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques"
+      ],
+      "animation_template": "crunch_core",
+      "pose_params": {
+        "variant": "heel_touch",
+        "spine_flex_deg": 42,
+        "leg_lift_deg": 15,
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.9,
+          "hold": 0.2,
+          "concentric": 0.9,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.2,
+      "form_cues": [
+        "Press lower back gently into the mat throughout.",
+        "Exhale sharply as you crunch ribs toward hips.",
+        "Avoid pulling on your neck with your hands."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 135,
+        "up_deg": 75,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "jumping_jack",
+      "name": "Jumping Jack",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "full_body",
+        "calves",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "jumping_jack",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.5,
+          "hold": 0.1,
+          "concentric": 0.5,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.2,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "jump_squat",
+      "name": "Squat Jump",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "jump_squat",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.2,
+          "concentric": 0.7,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.2,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "lunge_jump",
+      "name": "Alternating Jump Lunge",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "lunge_jump",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.9,
+          "hold": 0.1,
+          "concentric": 0.7,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 1.9,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "mountain_climber",
+      "name": "Mountain Climber",
+      "category": "Full Body / HIIT",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "hip_flexors",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "mountain_climber",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 0.5,
+          "hold": 0.1,
+          "concentric": 0.5,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.2,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "cross_body_climber",
+      "name": "Cross-Body Mountain Climber",
+      "category": "Full Body / HIIT",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "cross_body_climber",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 0.6,
+          "hold": 0.1,
+          "concentric": 0.6,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.4,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "high_knees",
+      "name": "High Knees Run",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hip_flexors",
+        "calves",
+        "cardio"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "high_knees",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.4,
+          "hold": 0.1,
+          "concentric": 0.4,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.0,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "butt_kicks",
+      "name": "Butt Kicks",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "calves",
+        "cardio"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "butt_kicks",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.4,
+          "hold": 0.1,
+          "concentric": 0.4,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.0,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "skater_hop",
+      "name": "Lateral Skater Hop",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "skater_hop",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.7,
+          "hold": 0.2,
+          "concentric": 0.7,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 1.8,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "star_jump",
+      "name": "Star Jump",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "full_body",
+        "quadriceps",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "star_jump",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.8,
+          "hold": 0.2,
+          "concentric": 0.7,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.0,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "seal_jack",
+      "name": "Seal Jack",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "chest",
+        "shoulders",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "seal_jack",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.5,
+          "hold": 0.1,
+          "concentric": 0.5,
+          "rest": 0.1
+        }
+      },
+      "duration_sec": 1.2,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "tuck_jump",
+      "name": "Tuck Jump",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "hip_flexors",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "tuck_jump",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 0.9,
+          "hold": 0.2,
+          "concentric": 0.7,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.1,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "inchworm",
+      "name": "Inchworm Walkout",
+      "category": "Full Body / HIIT",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "core",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "inchworm",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.6,
+          "hold": 0.3,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.7,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "bear_crawl_hold",
+      "name": "Bear Plank Shoulder Tap",
+      "category": "Full Body / HIIT",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "core",
+        "quadriceps",
+        "shoulders"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "bear_crawl_hold",
+        "jump_height": 0.08,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 0.9,
+          "hold": 0.2,
+          "concentric": 0.9,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.2,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "broad_jump",
+      "name": "Standing Broad Jump",
+      "category": "Full Body / HIIT",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "quadriceps",
+        "calves"
+      ],
+      "animation_template": "plyo_jump",
+      "pose_params": {
+        "variant": "broad_jump",
+        "jump_height": 0.28,
+        "foot_lock": false,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.2,
+          "concentric": 0.8,
+          "rest": 0.4
+        }
+      },
+      "duration_sec": 2.4,
+      "form_cues": [
+        "Land softly on the balls of your feet with bent knees.",
+        "Keep core tight to protect your lower back.",
+        "Maintain crisp rhythm and steady breathing."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 105,
+        "up_deg": 170,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "landmark_displacement"
+      }
+    },
+    {
+      "id": "pull_up",
+      "name": "Standard Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lats",
+        "biceps",
+        "rhomboids"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "pull_up",
+        "grip_type": "pronated",
+        "grip_width": 0.62,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "wide_pull_up",
+      "name": "Wide-Grip Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lats",
+        "teres_major"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "wide_pull_up",
+        "grip_type": "pronated",
+        "grip_width": 0.8,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.2,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.3,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "chin_up",
+      "name": "Chin-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps",
+        "lats"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "chin_up",
+        "grip_type": "supinated",
+        "grip_width": 0.44,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "close_grip_chin_up",
+      "name": "Close-Grip Chin-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps",
+        "lower_lats"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "close_grip_chin_up",
+        "grip_type": "supinated",
+        "grip_width": 0.26,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "neutral_grip_pull_up",
+      "name": "Neutral-Grip Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "lats",
+        "brachialis"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "neutral_grip_pull_up",
+        "grip_type": "neutral",
+        "grip_width": 0.48,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "negative_pull_up",
+      "name": "Negative (Eccentric) Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lats",
+        "biceps"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "negative_pull_up",
+        "grip_type": "pronated",
+        "grip_width": 0.6,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 2.8,
+          "hold": 0.2,
+          "concentric": 0.8,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.1,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "scapular_pull_up",
+      "name": "Scapular Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lower_traps",
+        "lats"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "scapular_pull_up",
+        "grip_type": "pronated",
+        "grip_width": 0.62,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": true,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 0.5,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dead_hang",
+      "name": "Active Dead Hang",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "forearms",
+        "lats",
+        "grip"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "dead_hang",
+        "grip_type": "pronated",
+        "grip_width": 0.62,
+        "hanging_core": false,
+        "dead_hang": true,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.8,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.8,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "hanging_knee_raise",
+      "name": "Hanging Knee Raise",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lower_abs",
+        "hip_flexors"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "hanging_knee_raise",
+        "grip_type": "pronated",
+        "grip_width": 0.58,
+        "hanging_core": true,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "hanging_leg_raise",
+      "name": "Hanging Straight-Leg Raise",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "rectus_abdominis",
+        "hip_flexors"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "hanging_leg_raise",
+        "grip_type": "pronated",
+        "grip_width": 0.58,
+        "hanging_core": true,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "hanging_oblique_raise",
+      "name": "Hanging Oblique Knee Raise",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "lower_abs"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "hanging_oblique_raise",
+        "grip_type": "pronated",
+        "grip_width": 0.58,
+        "hanging_core": true,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.2,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.8,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "l_sit_hang",
+      "name": "Hanging L-Sit Hold",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "core",
+        "hip_flexors",
+        "lats"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "l_sit_hang",
+        "grip_type": "pronated",
+        "grip_width": 0.58,
+        "hanging_core": true,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.0,
+          "hold": 1.6,
+          "concentric": 1.0,
+          "rest": 0.0
+        }
+      },
+      "duration_sec": 3.6,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "commando_pull_up",
+      "name": "Commando Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "biceps",
+        "core"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "commando_pull_up",
+        "grip_type": "neutral",
+        "grip_width": 0.22,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "chest_to_bar_pull_up",
+      "name": "Chest-to-Bar Pull-Up",
+      "category": "Pull-Up Bar",
+      "equipment": "pullup_bar",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lats",
+        "mid_traps",
+        "biceps"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "chest_to_bar_pull_up",
+        "grip_type": "pronated",
+        "grip_width": 0.64,
+        "hanging_core": false,
+        "dead_hang": false,
+        "scapular_only": false,
+        "foot_lock": false,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Start from a controlled dead hang with active shoulders.",
+        "Drive elbows down toward your ribs without kipping.",
+        "Lower all the way down with full elbow control."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 170,
+        "up_deg": 55,
+        "hysteresis_deg": 12,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_bicep_curl",
+      "name": "Dumbbell Bicep Curl",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps",
+        "brachialis"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_bicep_curl",
+        "sub_type": "curl",
+        "side": "bilateral",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_hammer_curl",
+      "name": "Dumbbell Hammer Curl",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "brachialis",
+        "brachioradialis",
+        "biceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_hammer_curl",
+        "sub_type": "hammer",
+        "side": "bilateral",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_alternating_curl",
+      "name": "Alternating Dumbbell Curl",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_alternating_curl",
+        "sub_type": "curl",
+        "side": "alternating",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.2
+        }
+      },
+      "duration_sec": 2.7,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_concentration_curl",
+      "name": "Seated Concentration Curl",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_concentration_curl",
+        "sub_type": "curl",
+        "side": "right",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_overhead_tricep_ext",
+      "name": "Overhead Dumbbell Tricep Extension",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_overhead_tricep_ext",
+        "sub_type": "overhead_ext",
+        "side": "bilateral",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_tricep_kickback",
+      "name": "Dumbbell Tricep Kickback",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_tricep_kickback",
+        "sub_type": "kickback",
+        "side": "bilateral",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.4,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_skull_crusher",
+      "name": "Dumbbell Skull Crusher",
+      "category": "Dumbbells",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "variant": "dumbbell_skull_crusher",
+        "sub_type": "skull_crusher",
+        "side": "bilateral",
+        "elbow_flex_deg": 135,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Pin upper arms close to your sides without swinging.",
+        "Squeeze at the top for a brief beat.",
+        "Lower the dumbbells smoothly to full extension."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 165,
+        "up_deg": 40,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_goblet_squat",
+      "name": "Dumbbell Goblet Squat",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "core"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.38,
+        "knee_flex_deg": 105,
+        "hip_flex_deg": 95,
+        "goblet_hold": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_front_squat",
+      "name": "Dumbbell Front Squat",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 105,
+        "hip_flex_deg": 95,
+        "rack_hold": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_rdl",
+      "name": "Dumbbell Romanian Deadlift",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "glutes",
+        "erector_spinae"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "db_rdl",
+        "hip_hinge_deg": 78,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.6,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.3,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_sumo_deadlift",
+      "name": "Dumbbell Sumo Deadlift",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "glutes",
+        "adductors",
+        "hamstrings"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "variant": "db_sumo",
+        "hip_hinge_deg": 72,
+        "stance_width": 0.56,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_reverse_lunge",
+      "name": "Dumbbell Reverse Lunge",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "quadriceps"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "lead_side": "left",
+        "stride_length": 0.7,
+        "direction": "reverse",
+        "knee_flex_deg": 92,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_shoulder_press",
+      "name": "Dumbbell Overhead Shoulder Press",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "db_ohp",
+        "grip_width": 0.52,
+        "shoulder_elev_deg": 170,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.2,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_arnold_press",
+      "name": "Dumbbell Arnold Press",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "anterior_deltoid",
+        "lateral_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "db_arnold",
+        "grip_width": 0.46,
+        "shoulder_elev_deg": 170,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.2,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_lateral_raise",
+      "name": "Dumbbell Lateral Raise",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "lateral_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "db_lat_raise",
+        "grip_width": 0.85,
+        "shoulder_elev_deg": 90,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_front_raise",
+      "name": "Dumbbell Front Raise",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "variant": "db_front_raise",
+        "grip_width": 0.42,
+        "shoulder_elev_deg": 90,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_bent_over_row",
+      "name": "Dumbbell Bent-Over Row",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "rhomboids",
+        "biceps"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "db_row",
+        "elbow_flex_deg": 95,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_single_arm_row",
+      "name": "Single-Arm Dumbbell Row",
+      "category": "Dumbbells",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "db_single_row",
+        "elbow_flex_deg": 95,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_rear_delt_fly",
+      "name": "Dumbbell Rear Delt Fly",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "variant": "db_rear_fly",
+        "elbow_flex_deg": 25,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_floor_press",
+      "name": "Dumbbell Floor Press",
+      "category": "Dumbbells",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "db_floor_press",
+        "supine": true,
+        "elbow_flex_deg": 90,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.4,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.0,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "name": "Dumbbell Flat Bench Press",
+      "category": "Dumbbells",
+      "equipment": "bench",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "anterior_deltoid",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "db_bench_press",
+        "supine": true,
+        "elbow_flex_deg": 95,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.1,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_chest_fly",
+      "name": "Dumbbell Flat Chest Fly",
+      "category": "Dumbbells",
+      "equipment": "bench",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "chest",
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "variant": "db_fly",
+        "supine": true,
+        "elbow_flex_deg": 25,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.5,
+          "hold": 0.3,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 3.2,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_shrug",
+      "name": "Dumbbell Shrug",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "upper_traps"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "variant": "db_shrug",
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.1,
+          "hold": 0.4,
+          "concentric": 0.9,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.7,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "dumbbell_thruster",
+      "name": "Dumbbell Thruster",
+      "category": "Dumbbells",
+      "equipment": "dumbbell",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes",
+        "shoulders"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "stance_width": 0.36,
+        "knee_flex_deg": 100,
+        "hip_flex_deg": 90,
+        "thruster_press": true,
+        "holding_db": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.2,
+          "concentric": 1.1,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Maintain a firm, neutral wrist grip on the dumbbells.",
+        "Control both the lowering and lifting phases without momentum.",
+        "Keep your core braced and spine aligned."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 90,
+        "up_deg": 165,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_bicep_curl",
+      "name": "Resistance Band Bicep Curl",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_curl",
+        "sub_type": "curl",
+        "elbow_flex_deg": 135
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_hammer_curl",
+      "name": "Resistance Band Hammer Curl",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "brachialis",
+        "biceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_hammer",
+        "sub_type": "hammer",
+        "elbow_flex_deg": 135
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_tricep_pushdown",
+      "name": "Resistance Band Tricep Pushdown",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_pushdown",
+        "sub_type": "pushdown",
+        "elbow_flex_deg": 115
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_overhead_tricep_ext",
+      "name": "Band Overhead Tricep Extension",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "animation_template": "curl_extension",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_oh_ext",
+        "sub_type": "overhead_ext",
+        "elbow_flex_deg": 125
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_pull_apart",
+      "name": "Band Pull-Apart",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_pull_apart",
+        "elbow_flex_deg": 15
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_face_pull",
+      "name": "Resistance Band Face Pull",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "rear_deltoid",
+        "rotator_cuff"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_face_pull",
+        "elbow_flex_deg": 95
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_bent_over_row",
+      "name": "Resistance Band Bent-Over Row",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "rhomboids"
+      ],
+      "animation_template": "pull_horizontal",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_row",
+        "elbow_flex_deg": 95
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_lat_pulldown",
+      "name": "Resistance Band Lat Pulldown",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "rear_3_4",
+      "primary_muscles": [
+        "lats",
+        "biceps"
+      ],
+      "animation_template": "pull_vertical",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_pulldown",
+        "grip_width": 0.64
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "rear_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_chest_press",
+      "name": "Standing Band Chest Press",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_chest_press",
+        "elbow_flex_deg": 95
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_shoulder_press",
+      "name": "Resistance Band Overhead Press",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_ohp",
+        "shoulder_elev_deg": 170
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_lateral_raise",
+      "name": "Resistance Band Lateral Raise",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "lateral_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_lat_raise",
+        "shoulder_elev_deg": 90
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_front_raise",
+      "name": "Resistance Band Front Raise",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "anterior_deltoid"
+      ],
+      "animation_template": "push_vertical",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_front_raise",
+        "shoulder_elev_deg": 90
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_squat",
+      "name": "Banded Squat",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "animation_template": "squat",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "stance_width": 0.38,
+        "knee_flex_deg": 102,
+        "hip_flex_deg": 92
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_rdl",
+      "name": "Resistance Band RDL",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_rdl",
+        "hip_hinge_deg": 75
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_glute_kickback",
+      "name": "Banded Glute Kickback",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_kickback",
+        "hip_hinge_deg": 40
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_lateral_walk",
+      "name": "Banded Lateral Monster Walk",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "glute_medius",
+        "abductors"
+      ],
+      "animation_template": "lunge",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "lead_side": "left",
+        "stride_length": 0.35,
+        "direction": "lateral",
+        "knee_flex_deg": 35
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_good_morning",
+      "name": "Resistance Band Good Morning",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "erector_spinae"
+      ],
+      "animation_template": "hinge",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_gm",
+        "hip_hinge_deg": 75
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "hip",
+          "knee",
+          "ankle"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "side_profile",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "band_pallof_press",
+      "name": "Band Pallof Anti-Rotation Press",
+      "category": "Resistance Bands",
+      "equipment": "resistance_band",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "transverse_abdominis"
+      ],
+      "animation_template": "push_horizontal",
+      "pose_params": {
+        "has_band": true,
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.3,
+          "hold": 0.3,
+          "concentric": 1.0,
+          "rest": 0.3
+        },
+        "variant": "band_pallof",
+        "elbow_flex_deg": 90
+      },
+      "duration_sec": 2.9,
+      "form_cues": [
+        "Keep constant tension on the band even at the start position.",
+        "Control the return so the band never snaps back.",
+        "Anchor feet or band securely before initiating the rep."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "elbow",
+          "wrist"
+        ],
+        "down_deg": 155,
+        "up_deg": 65,
+        "hysteresis_deg": 10,
+        "view": "front_3_4",
+        "mode": "angle_threshold"
+      }
+    },
+    {
+      "id": "cat_cow",
+      "name": "Cat-Cow Spine Flow",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "thoracic_spine",
+        "lumbar_spine"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "cat_cow",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "childs_pose",
+      "name": "Child's Pose",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "lats",
+        "lower_back",
+        "hips"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "childs_pose",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "cobra_stretch",
+      "name": "Cobra / Upward Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "chest"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "cobra_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "downward_dog",
+      "name": "Downward Facing Dog",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "downward_dog",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "worlds_greatest_stretch",
+      "name": "World's Greatest Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hip_flexors",
+        "thoracic_spine",
+        "hamstrings"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "worlds_greatest_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "hip_flexor_lunge_stretch",
+      "name": "Kneeling Hip Flexor Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hip_flexors",
+        "quadriceps"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "hip_flexor_lunge_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "pigeon_pose",
+      "name": "Pigeon Glute Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "glutes",
+        "piriformis"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "pigeon_pose",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "standing_hamstring_stretch",
+      "name": "Standing Hamstring Fold",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "standing_hamstring_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "standing_quad_stretch_left",
+      "name": "Standing Quad Stretch (Left)",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "hip_flexors"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "standing_quad_stretch_left",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "standing_quad_stretch_right",
+      "name": "Standing Quad Stretch (Right)",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "quadriceps",
+        "hip_flexors"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "standing_quad_stretch_right",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "thoracic_open_book",
+      "name": "Side-Lying Thoracic Open Book",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "thoracic_spine",
+        "chest"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "thoracic_open_book",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "seated_butterfly_stretch",
+      "name": "Seated Butterfly Adductor Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "adductors",
+        "hips"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "seated_butterfly_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "figure_four_stretch",
+      "name": "Supine Figure-Four Glute Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "glutes",
+        "hips"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "figure_four_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "shoulder_pass_through",
+      "name": "Overhead Shoulder Pass-Through",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "shoulders",
+        "chest"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "shoulder_pass_through",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "cross_body_shoulder_stretch",
+      "name": "Cross-Body Shoulder Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "rear_deltoid"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "cross_body_shoulder_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "overhead_tricep_stretch",
+      "name": "Overhead Tricep & Lat Stretch",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "triceps",
+        "lats"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "overhead_tricep_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "neck_tilt_stretch",
+      "name": "Lateral Neck Mobility Tilt",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "upper_traps",
+        "neck"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "neck_tilt_stretch",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "ankle_dorsiflexion_rock",
+      "name": "Kneeling Ankle Dorsiflexion Rock",
+      "category": "Mobility / Stretches",
+      "equipment": "mat",
+      "camera_preset": "side_profile",
+      "primary_muscles": [
+        "calves",
+        "ankles"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "ankle_dorsiflexion_rock",
+        "foot_lock": true,
+        "hand_prop_lock": true,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "side_profile",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "deep_squat_pry",
+      "name": "Deep Squat Hip Pry",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "hips",
+        "adductors",
+        "ankles"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "deep_squat_pry",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    },
+    {
+      "id": "standing_side_bend",
+      "name": "Standing Overhead Side Bend",
+      "category": "Mobility / Stretches",
+      "equipment": "none",
+      "camera_preset": "front_3_4",
+      "primary_muscles": [
+        "obliques",
+        "lats"
+      ],
+      "animation_template": "mobility_stretch",
+      "pose_params": {
+        "variant": "standing_side_bend",
+        "foot_lock": true,
+        "hand_prop_lock": false,
+        "tempo": {
+          "eccentric": 1.8,
+          "hold": 1.0,
+          "concentric": 1.5,
+          "rest": 0.3
+        }
+      },
+      "duration_sec": 4.6,
+      "form_cues": [
+        "Move slowly into the stretch without bouncing.",
+        "Exhale deeply to relax into end-range.",
+        "Keep pain-free range of motion at all times."
+      ],
+      "camera_tracking_spec": {
+        "joints": [
+          "shoulder",
+          "hip",
+          "knee"
+        ],
+        "down_deg": 110,
+        "up_deg": 170,
+        "hysteresis_deg": 8,
+        "view": "front_3_4",
+        "mode": "isometric_hold"
+      }
+    }
+  ]
+}

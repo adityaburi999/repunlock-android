@@ -1,0 +1,10 @@
+-keep class com.repunlock.shared.** { *; }
+-keepclassmembers class com.repunlock.shared.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-dontwarn kotlinx.serialization.**
+-keep class kotlinx.serialization.** { *; }
+-keep class com.google.mediapipe.** { *; }
+-dontwarn com.google.mediapipe.**
+-dontwarn javax.lang.model.**
+-dontwarn com.google.auto.value.**
+-dontwarn autovalue.shaded.**
