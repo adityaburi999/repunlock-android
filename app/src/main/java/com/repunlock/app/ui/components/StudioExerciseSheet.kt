@@ -1,5 +1,6 @@
 package com.repunlock.app.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,14 +23,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CameraAlt
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.FitnessCenter
-import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.FlipCameraAndroid
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,12 +45,15 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.repunlock.app.ui.theme.RepColors
@@ -69,6 +72,18 @@ fun StudioExerciseSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var speed by remember(exercise.id) { mutableFloatStateOf(1.0f) }
+    var selectedTab by remember(exercise.id) { mutableIntStateOf(0) } // 0: Instructions, 1: Target, 2: AI Spec
+
+    val muscleRegions = remember(exercise.id) {
+        BodyRegion.mapMuscleKeys(exercise.primary_muscles)
+    }
+    val defaultBackView = remember(exercise.id) {
+        muscleRegions.keys.any {
+            it == BodyRegion.LATS || it == BodyRegion.TRAPS || it == BodyRegion.GLUTES ||
+                it == BodyRegion.HAMSTRINGS || it == BodyRegion.LOWER_BACK || it == BodyRegion.TRICEPS
+        } && muscleRegions.keys.none { it == BodyRegion.CHEST || it == BodyRegion.ABS || it == BodyRegion.QUADS }
+    }
+    var showBackBody by remember(exercise.id) { mutableStateOf(defaultBackView) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -86,260 +101,325 @@ fun StudioExerciseSheet(
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Header
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                // Reference-inspired edge-to-edge 3D Media Viewport
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 10f)
+                        .background(RepColors.StudioWhite)
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = exercise.category.uppercase(),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = RepColors.KineticCyan
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = exercise.name,
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = RepColors.TextPrimary
-                        )
+                    ExerciseVideoPlayer(
+                        exerciseId = exercise.id,
+                        playbackSpeed = speed,
+                        modifier = Modifier.matchParentSize()
+                    )
+
+                    // Top-left back/close icon (Fitbod style)
+                    Surface(
+                        shape = CircleShape,
+                        color = RepColors.Obsidian.copy(alpha = 0.72f),
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(14.dp)
+                            .size(40.dp)
+                    ) {
+                        IconButton(onClick = onDismiss) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = "Back",
+                                tint = RepColors.PulseCoral
+                            )
+                        }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+
+                    // Top-right favorite heart
+                    Surface(
+                        shape = CircleShape,
+                        color = RepColors.Obsidian.copy(alpha = 0.72f),
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(14.dp)
+                            .size(40.dp)
+                    ) {
                         IconButton(onClick = onToggleFavorite) {
                             Icon(
                                 imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                                 contentDescription = "Favorite",
-                                tint = if (isFavorite) RepColors.PulseCoral else RepColors.TextSecondary
-                            )
-                        }
-                        IconButton(onClick = onDismiss) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = "Close",
-                                tint = RepColors.TextSecondary
+                                tint = if (isFavorite) RepColors.PulseCoral else RepColors.TextPrimary
                             )
                         }
                     }
-                }
 
-                // 3D Looping Studio Video
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    ExerciseVideoPlayer(
-                        exerciseId = exercise.id,
-                        playbackSpeed = speed,
+                    // Bottom-left camera angle preview badge
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = RepColors.Obsidian.copy(alpha = 0.78f),
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f)),
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(16f / 9f)
-                    )
-                    // Speed pills overlay
-                    Row(
+                            .align(Alignment.BottomStart)
+                            .padding(14.dp)
+                    ) {
+                        Text(
+                            text = exercise.formattedCameraPreset,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = RepColors.TextPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+
+                    // Bottom-right playback speed pill (Fitbod style)
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = RepColors.Obsidian.copy(alpha = 0.80f),
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .padding(10.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(RepColors.Obsidian.copy(alpha = 0.78f))
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        listOf(0.5f, 1.0f, 1.5f).forEach { spd ->
-                            val selected = speed == spd
-                            Text(
-                                text = "${spd}x",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (selected) RepColors.Obsidian else RepColors.TextPrimary,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
-                                    .background(if (selected) RepColors.VoltLime else Color.Transparent)
-                                    .clickable { speed = spd }
-                                    .padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
-                    }
-                }
-
-                // Metadata badges
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    StudioPill(
-                        label = exercise.equipmentType.label,
-                        accent = RepColors.VoltLime
-                    )
-                    StudioPill(
-                        label = exercise.difficultyTier.label,
-                        accent = RepColors.SolarAmber
-                    )
-                    StudioPill(
-                        label = exercise.formattedCameraPreset,
-                        accent = RepColors.KineticCyan
-                    )
-                    StudioPill(
-                        label = exercise.camera_tracking_spec.mode.displayName,
-                        accent = RepColors.Emerald
-                    )
-                }
-
-                // Target Muscles
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "TARGET MUSCLES",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = RepColors.TextSecondary
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        exercise.displayMuscles.forEachIndexed { index, m ->
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (index == 0) RepColors.VoltLimeDim else RepColors.SurfaceElevated,
-                                border = androidx.compose.foundation.BorderStroke(
-                                    1.dp,
-                                    if (index == 0) RepColors.VoltLime.copy(alpha = 0.5f) else RepColors.GlassBorder
-                                )
-                            ) {
-                                Text(
-                                    text = m,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = if (index == 0) RepColors.VoltLime else RepColors.TextPrimary,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                )
+                            .padding(14.dp)
+                            .clickable {
+                                speed = when (speed) {
+                                    1.0f -> 0.5f
+                                    0.5f -> 1.5f
+                                    else -> 1.0f
+                                }
                             }
-                        }
-                    }
-                }
-
-                // Tempo Rhythm Card
-                val tempo = exercise.pose_params.tempo
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = RepColors.SurfaceElevated,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, RepColors.GlassBorder),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Speed,
-                                contentDescription = null,
-                                tint = RepColors.KineticCyan,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = "TEMPO CADENCE (${String.format("%.1f", tempo.totalRepSeconds)}s / REP)",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = RepColors.KineticCyan
-                            )
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            TempoCell("ECC", "${tempo.eccentric}s", RepColors.KineticCyan, Modifier.weight(1f))
-                            TempoCell("HOLD", "${tempo.hold}s", RepColors.SolarAmber, Modifier.weight(1f))
-                            TempoCell("CON", "${tempo.concentric}s", RepColors.VoltLime, Modifier.weight(1f))
-                            TempoCell("REST", "${tempo.rest}s", RepColors.TextSecondary, Modifier.weight(1f))
-                        }
-                    }
-                }
-
-                // AI Camera Tracking Spec Card
-                val spec = exercise.camera_tracking_spec
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = RepColors.SurfaceElevated,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, RepColors.GlassBorder),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Videocam,
-                                contentDescription = null,
-                                tint = RepColors.VoltLime,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = "AI POSE TRACKING SPEC",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = RepColors.VoltLime
-                            )
-                        }
                         Text(
-                            text = "Tracked Joints: ${spec.joints.joinToString(" → ") { it.replaceFirstChar { c -> c.uppercase() } }}",
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = "${speed} x",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = RepColors.VoltLime,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+                }
+
+                // Lower Detail Sheet
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(
+                            text = "${exercise.category.uppercase()} • ${exercise.difficultyTier.label.uppercase()}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = RepColors.KineticCyan
+                        )
+                        Text(
+                            text = exercise.name,
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontStyle = FontStyle.Italic,
+                                fontWeight = FontWeight.Black
+                            ),
                             color = RepColors.TextPrimary
                         )
-                        Text(
-                            text = "Thresholds: Down ${spec.down_deg.toInt()}° • Up ${spec.up_deg.toInt()}° • Hysteresis ±${spec.hysteresis_deg.toInt()}°",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = RepColors.TextSecondary
-                        )
                     }
-                }
 
-                // Form Cues
-                if (exercise.form_cues.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(
-                            text = "BIOMECHANIC FORM CUES",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = RepColors.TextSecondary
-                        )
-                        exercise.form_cues.forEachIndexed { idx, cue ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalAlignment = Alignment.Top
-                            ) {
+                    // Fitbod-style 3-Option Segmented Pill Control
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = RepColors.SurfaceElevated,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            listOf("Instructions", "Target", "AI Spec").forEachIndexed { idx, title ->
+                                val active = selectedTab == idx
                                 Box(
                                     modifier = Modifier
-                                        .size(22.dp)
-                                        .clip(CircleShape)
-                                        .background(RepColors.VoltLimeDim)
-                                        .border(1.dp, RepColors.VoltLime.copy(alpha = 0.45f), CircleShape),
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(if (active) RepColors.PillActive else Color.Transparent)
+                                        .clickable { selectedTab = idx }
+                                        .padding(vertical = 10.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = "${idx + 1}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = RepColors.VoltLime
+                                        text = title,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (active) RepColors.TextPrimary else RepColors.TextSecondary
                                     )
                                 }
-                                Text(
-                                    text = cue,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = RepColors.TextPrimary,
-                                    modifier = Modifier.weight(1f)
+                            }
+                        }
+                    }
+
+                    when (selectedTab) {
+                        0 -> {
+                            // Instructions + Tempo
+                            val tempo = exercise.pose_params.tempo
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = RepColors.Midnight,
+                                border = BorderStroke(1.dp, RepColors.GlassBorder),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(12.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    TempoPill("ECC", "${tempo.eccentric}s", RepColors.KineticCyan, Modifier.weight(1f))
+                                    TempoPill("HOLD", "${tempo.hold}s", RepColors.SolarAmber, Modifier.weight(1f))
+                                    TempoPill("CON", "${tempo.concentric}s", RepColors.VoltLime, Modifier.weight(1f))
+                                    TempoPill("REST", "${tempo.rest}s", RepColors.TextSecondary, Modifier.weight(1f))
+                                }
+                            }
+
+                            exercise.form_cues.forEachIndexed { idx, cue ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.Top
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(24.dp)
+                                            .clip(CircleShape)
+                                            .background(RepColors.VoltLimeDim)
+                                            .border(1.dp, RepColors.VoltLime.copy(alpha = 0.5f), CircleShape),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = "${idx + 1}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = RepColors.VoltLime
+                                        )
+                                    }
+                                    Text(
+                                        text = cue,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = RepColors.TextPrimary,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                        }
+
+                        1 -> {
+                            // Target Muscle Anatomical Map + Chips
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(230.dp)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(RepColors.Midnight)
+                                    .border(1.dp, RepColors.GlassBorder, RoundedCornerShape(18.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                AnatomicalBodyCanvas(
+                                    regionIntensity = muscleRegions,
+                                    isBackView = showBackBody,
+                                    highlightColor = RepColors.PulseCoral,
+                                    modifier = Modifier
+                                        .size(160.dp, 210.dp)
                                 )
+                                Surface(
+                                    shape = CircleShape,
+                                    color = RepColors.SurfaceElevated,
+                                    modifier = Modifier
+                                        .align(Alignment.BottomStart)
+                                        .padding(10.dp)
+                                        .size(36.dp)
+                                        .clickable { showBackBody = !showBackBody }
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.FlipCameraAndroid,
+                                            contentDescription = "Flip body",
+                                            tint = RepColors.TextPrimary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                                Text(
+                                    text = if (showBackBody) "POSTERIOR" else "ANTERIOR",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = RepColors.TextMuted,
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .padding(12.dp)
+                                )
+                            }
+
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                exercise.displayMuscles.forEachIndexed { i, m ->
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = if (i == 0) RepColors.PulseCoralDim else RepColors.SurfaceElevated,
+                                        border = BorderStroke(
+                                            1.dp,
+                                            if (i == 0) RepColors.PulseCoral.copy(alpha = 0.6f) else RepColors.GlassBorder
+                                        )
+                                    ) {
+                                        Text(
+                                            text = m,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = if (i == 0) RepColors.PulseCoral else RepColors.TextPrimary,
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        2 -> {
+                            // AI Spec & Equipment
+                            val spec = exercise.camera_tracking_spec
+                            Surface(
+                                shape = RoundedCornerShape(18.dp),
+                                color = RepColors.Midnight,
+                                border = BorderStroke(1.dp, RepColors.GlassBorder),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.Videocam, contentDescription = null, tint = RepColors.VoltLime)
+                                        Text(
+                                            text = spec.mode.displayName.uppercase(),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = RepColors.VoltLime
+                                        )
+                                    }
+                                    Text(
+                                        text = "Equipment Required: ${exercise.equipmentType.label}",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = RepColors.TextPrimary
+                                    )
+                                    Text(
+                                        text = "Joint Triad: ${spec.joints.joinToString(" → ") { it.replaceFirstChar { c -> c.uppercase() } }}",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = RepColors.KineticCyan
+                                    )
+                                    Text(
+                                        text = "Thresholds: Down ${spec.down_deg.toInt()}° • Up ${spec.up_deg.toInt()}° • Hysteresis ±${spec.hysteresis_deg.toInt()}°",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = RepColors.TextSecondary
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
 
-            // Sticky Bottom Action Bar
+            // Sticky Bottom CTA Bar
             Surface(
                 color = RepColors.Obsidian,
-                tonalElevation = 8.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .border(1.dp, RepColors.GlassBorder)
@@ -385,10 +465,7 @@ fun StudioExerciseSheet(
                     ) {
                         Icon(Icons.Rounded.CameraAlt, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = "Launch AI Rep Counter",
-                            fontWeight = FontWeight.Bold
-                        )
+                        Text("Launch AI Rep Counter", fontWeight = FontWeight.ExtraBold)
                     }
                 }
             }
@@ -397,27 +474,11 @@ fun StudioExerciseSheet(
 }
 
 @Composable
-private fun StudioPill(label: String, accent: Color) {
-    Surface(
-        shape = RoundedCornerShape(999.dp),
-        color = RepColors.SurfaceElevated,
-        border = androidx.compose.foundation.BorderStroke(1.dp, accent.copy(alpha = 0.35f))
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = accent,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-        )
-    }
-}
-
-@Composable
-private fun TempoCell(title: String, value: String, accent: Color, modifier: Modifier = Modifier) {
+private fun TempoPill(title: String, value: String, accent: Color, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(RepColors.Carbon)
+            .clip(RoundedCornerShape(10.dp))
+            .background(RepColors.SurfaceElevated)
             .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

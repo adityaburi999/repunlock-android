@@ -16,12 +16,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AcUnit
+import androidx.compose.material.icons.rounded.FlipCameraAndroid
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WorkspacePremium
@@ -35,11 +36,19 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.repunlock.app.ui.components.AnatomicalBodyCanvas
+import com.repunlock.app.ui.components.BodyRegion
 import com.repunlock.app.ui.state.AppUiState
 import com.repunlock.app.ui.theme.RepColors
 import com.repunlock.shared.model.EquipmentType
@@ -61,38 +70,127 @@ fun ProgressScreen(
     val activeSet = streak.activeEpochDays.toSet()
     val frozenSet = streak.frozenEpochDays.toSet()
 
-    // Aggregate top muscles trained
+    var showBackBody by remember { mutableStateOf(false) }
+
+    // Compute muscle activation map from completed sessions for Fitbod-inspired Body Heatmap
     val muscleCounts = history
         .flatMap { it.musclesTrained }
         .groupingBy { it }
         .eachCount()
-        .entries
-        .sortedByDescending { it.value }
-        .take(6)
+
+    val regionHeatmap = remember(history) {
+        val raw = mutableMapOf<BodyRegion, Int>()
+        history.forEach { sess ->
+            val mapped = BodyRegion.mapMuscleKeys(sess.musclesTrained)
+            mapped.keys.forEach { r ->
+                raw[r] = (raw[r] ?: 0) + 1
+            }
+        }
+        val maxVal = (raw.values.maxOrNull() ?: 1).coerceAtLeast(1)
+        raw.mapValues { (_, count) -> (count.toFloat() / maxVal.toFloat()).coerceIn(0.35f, 1f) }
+    }
+
+    val trainedGroupsCount = regionHeatmap.size
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(RepColors.Obsidian),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 110.dp),
+            .background(RepColors.Midnight),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 104.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
+        // Fitbod-inspired Dual Symmetric Top KPIs + Full-Body Anatomical Muscle Heatmap
         item {
-            Column {
-                Text(
-                    text = "TELEMETRY & REWARDS",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = RepColors.VoltLime
-                )
-                Text(
-                    text = "Progress & Gear Vault",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = RepColors.TextPrimary
-                )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "${streak.currentStreak}",
+                            style = MaterialTheme.typography.displayLarge.copy(fontSize = 36.sp),
+                            color = RepColors.TextPrimary
+                        )
+                        Text(
+                            text = "DAY ACTIVE\nSTREAK",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = RepColors.TextSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "$trainedGroupsCount",
+                            style = MaterialTheme.typography.displayLarge.copy(fontSize = 36.sp),
+                            color = RepColors.PulseCoral
+                        )
+                        Text(
+                            text = "MUSCLE GROUPS\nACTIVATED",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = RepColors.TextSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(310.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AnatomicalBodyCanvas(
+                        regionIntensity = regionHeatmap,
+                        isBackView = showBackBody,
+                        highlightColor = RepColors.PulseCoral,
+                        warmColor = RepColors.MuscleWarm,
+                        modifier = Modifier.size(220.dp, 300.dp)
+                    )
+
+                    // Floating bottom-left Rotate Front/Back button (Fitbod style!)
+                    Surface(
+                        shape = CircleShape,
+                        color = RepColors.SurfaceElevated,
+                        border = BorderStroke(1.dp, RepColors.GlassBorder),
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 8.dp, bottom = 6.dp)
+                            .size(46.dp)
+                            .clickable { showBackBody = !showBackBody }
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.FlipCameraAndroid,
+                                contentDescription = "Rotate front or back",
+                                tint = RepColors.TextPrimary
+                            )
+                        }
+                    }
+
+                    Text(
+                        text = if (showBackBody) "POSTERIOR VIEW" else "ANTERIOR VIEW",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = RepColors.TextMuted,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 6.dp, end = 8.dp)
+                    )
+                }
             }
         }
 
-        // Top KPI Grid
+        // Compact Volume Strip
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -104,7 +202,7 @@ fun ProgressScreen(
             }
         }
 
-        // 10-Week Consistency Heatmap
+        // 70-Day Consistency Heatmap
         item {
             Surface(
                 shape = RoundedCornerShape(20.dp),
@@ -122,7 +220,7 @@ fun ProgressScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "70-DAY CONSISTENCY HEATMAP",
+                            text = "70-DAY CONSISTENCY",
                             style = MaterialTheme.typography.labelSmall,
                             color = RepColors.TextSecondary
                         )
@@ -132,7 +230,7 @@ fun ProgressScreen(
                         ) {
                             Icon(Icons.Rounded.AcUnit, contentDescription = null, tint = RepColors.KineticCyan, modifier = Modifier.size(14.dp))
                             Text(
-                                text = "${streak.freezeDaysRemaining} Freeze Left",
+                                text = "${streak.freezeDaysRemaining} Freeze Shields",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = RepColors.KineticCyan
                             )
@@ -244,8 +342,9 @@ fun ProgressScreen(
             }
         }
 
-        // Muscle Focus Breakdown
-        if (muscleCounts.isNotEmpty()) {
+        // Top Muscles Trained Bars
+        val topMuscles = muscleCounts.entries.sortedByDescending { it.value }.take(6)
+        if (topMuscles.isNotEmpty()) {
             item {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
@@ -258,12 +357,12 @@ fun ProgressScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Text(
-                            text = "MUSCLE FOCUS TELEMETRY",
+                            text = "MUSCLE FOCUS BREAKDOWN",
                             style = MaterialTheme.typography.labelSmall,
-                            color = RepColors.KineticCyan
+                            color = RepColors.PulseCoral
                         )
-                        val maxCount = (muscleCounts.firstOrNull()?.value ?: 1).coerceAtLeast(1)
-                        muscleCounts.forEach { (muscle, count) ->
+                        val maxCount = (topMuscles.firstOrNull()?.value ?: 1).coerceAtLeast(1)
+                        topMuscles.forEach { (muscle, count) ->
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -277,12 +376,12 @@ fun ProgressScreen(
                                     Text(
                                         text = "$count sessions",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = RepColors.VoltLime
+                                        color = RepColors.PulseCoral
                                     )
                                 }
                                 LinearProgressIndicator(
                                     progress = { count.toFloat() / maxCount.toFloat() },
-                                    color = RepColors.KineticCyan,
+                                    color = RepColors.PulseCoral,
                                     trackColor = RepColors.SurfaceElevated,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -296,7 +395,7 @@ fun ProgressScreen(
             }
         }
 
-        // Recent Workout History
+        // Recent History
         if (history.isNotEmpty()) {
             item {
                 Text(
@@ -343,7 +442,7 @@ fun ProgressScreen(
             }
         }
 
-        // Settings & Equipment Inventory
+        // Settings
         item {
             Surface(
                 shape = RoundedCornerShape(20.dp),
@@ -398,7 +497,7 @@ fun ProgressScreen(
                     }
 
                     Text(
-                        text = "MY AVAILABLE EQUIPMENT (FOR SMART DAILY)",
+                        text = "MY AVAILABLE EQUIPMENT",
                         style = MaterialTheme.typography.labelSmall,
                         color = RepColors.TextSecondary
                     )

@@ -77,7 +77,7 @@ fun TrainScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(RepColors.Obsidian)
+            .background(RepColors.Midnight)
             .padding(top = 12.dp)
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {

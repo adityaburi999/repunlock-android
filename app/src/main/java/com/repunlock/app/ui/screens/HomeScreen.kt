@@ -22,18 +22,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.DirectionsRun
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.WorkspacePremium
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -45,15 +45,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.repunlock.app.ui.components.ExerciseVideoPlayer
 import com.repunlock.app.ui.components.ExerciseWebpThumb
 import com.repunlock.app.ui.state.AppUiState
 import com.repunlock.app.ui.theme.RepColors
+import com.repunlock.shared.catalog.ExerciseCatalog
 import com.repunlock.shared.model.Exercise
 import com.repunlock.shared.model.WorkoutPlan
 import com.repunlock.shared.streak.StreakEngine
+import java.time.LocalDate
 
 @Composable
 fun HomeScreen(
@@ -62,185 +66,97 @@ fun HomeScreen(
     onShuffleSmartWorkout: () -> Unit,
     onBrowseCategory: (String) -> Unit,
     onOpenExercise: (Exercise) -> Unit,
-    onOpenAiCoach: () -> Unit
+    onOpenAiCoach: () -> Unit,
+    onOpenBuilder: () -> Unit
 ) {
     val streak = uiState.persisted.streak
     val nextGear = StreakEngine.nextMilestone(streak)
+    val todayEpoch = LocalDate.now().toEpochDay()
+    val thisWeekDone = streak.activeEpochDays.count { it > todayEpoch - 7 }.coerceIn(0, 5)
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(RepColors.Obsidian),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 110.dp),
+            .background(RepColors.Midnight),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 104.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        // Brand Header + Athlete Level
+        // Gravl-inspired Compact Top Bar
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
-                    Text(
-                        text = "REPUNLOCK",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = RepColors.VoltLime
-                    )
-                    Text(
-                        text = "Train Kinetic",
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = RepColors.TextPrimary
-                    )
-                }
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = RepColors.Carbon,
-                    border = BorderStroke(1.dp, RepColors.GlassBorder)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalAlignment = Alignment.End
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = RepColors.VoltLime,
+                        modifier = Modifier.size(32.dp)
                     ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(
+                                text = "R",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = RepColors.Obsidian,
+                                fontWeight = FontWeight.Black
+                            )
+                        }
+                    }
+                    Column {
+                        Text(
+                            text = "RepUnlock Studio",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = RepColors.TextPrimary
+                        )
                         Text(
                             text = "LVL ${streak.athleteLevel} • ${streak.athleteRankTitle}",
                             style = MaterialTheme.typography.labelSmall,
                             color = RepColors.KineticCyan
                         )
-                        Spacer(Modifier.height(4.dp))
-                        LinearProgressIndicator(
-                            progress = { streak.levelProgress.coerceIn(0.05f, 1f) },
-                            color = RepColors.KineticCyan,
-                            trackColor = RepColors.SurfaceElevated,
-                            modifier = Modifier
-                                .width(110.dp)
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                        )
                     }
                 }
-            }
-        }
 
-        // Streak + 3 Freeze Shields + Next Gear Unlock Ring
-        item {
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = RepColors.Carbon,
-                border = BorderStroke(1.dp, RepColors.GlassBorder),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(RepColors.SolarAmberDim.copy(alpha = 0.45f), RepColors.Carbon)
-                            )
-                        )
-                        .padding(18.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                // Compact Streak & Freeze Pill
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = RepColors.Carbon,
+                    border = BorderStroke(1.dp, RepColors.GlassBorder)
                 ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Rounded.LocalFireDepartment,
                                 contentDescription = null,
                                 tint = RepColors.SolarAmber,
-                                modifier = Modifier.size(26.dp)
+                                modifier = Modifier.size(16.dp)
                             )
-                            Spacer(Modifier.width(6.dp))
+                            Spacer(Modifier.width(3.dp))
                             Text(
-                                text = "${streak.currentStreak} DAY STREAK",
-                                style = MaterialTheme.typography.headlineMedium,
+                                text = "${streak.currentStreak}d",
+                                style = MaterialTheme.typography.labelLarge,
                                 color = RepColors.TextPrimary
                             )
                         }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            repeat(3) { idx ->
-                                val active = idx < streak.freezeDaysRemaining
-                                Surface(
-                                    shape = CircleShape,
-                                    color = if (active) RepColors.KineticCyanDim else RepColors.SurfaceElevated,
-                                    border = BorderStroke(
-                                        1.dp,
-                                        if (active) RepColors.KineticCyan.copy(alpha = 0.6f) else RepColors.GlassBorder
-                                    )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.AcUnit,
-                                        contentDescription = "Freeze shield",
-                                        tint = if (active) RepColors.KineticCyan else RepColors.TextMuted,
-                                        modifier = Modifier
-                                            .padding(5.dp)
-                                            .size(13.dp)
-                                    )
-                                }
-                            }
-                            Text(
-                                text = "${streak.freezeDaysRemaining}/3 Freeze Shields",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = RepColors.KineticCyan
-                            )
-                        }
-                        if (nextGear != null) {
-                            Text(
-                                text = "Next Gear: ${nextGear.title} (Day ${nextGear.unlockDay})",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = RepColors.TextSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        } else {
-                            Text(
-                                text = "All Gear Milestones Unlocked!",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = RepColors.VoltLime
-                            )
-                        }
-                    }
-
-                    // Circular Gear Milestone Ring
-                    val targetDay = nextGear?.unlockDay ?: 90
-                    val pct = (streak.currentStreak.toFloat() / targetDay.toFloat()).coerceIn(0.04f, 1f)
-                    Box(
-                        modifier = Modifier.size(74.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            drawArc(
-                                color = RepColors.SurfaceElevated,
-                                startAngle = 0f,
-                                sweepAngle = 360f,
-                                useCenter = false,
-                                style = Stroke(width = 8.dp.toPx(), cap = StrokeCap.Round)
-                            )
-                            drawArc(
-                                color = RepColors.SolarAmber,
-                                startAngle = -90f,
-                                sweepAngle = 360f * pct,
-                                useCenter = false,
-                                style = Stroke(width = 8.dp.toPx(), cap = StrokeCap.Round)
-                            )
-                        }
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Rounded.WorkspacePremium,
+                                imageVector = Icons.Rounded.AcUnit,
                                 contentDescription = null,
-                                tint = RepColors.SolarAmber,
-                                modifier = Modifier.size(18.dp)
+                                tint = RepColors.KineticCyan,
+                                modifier = Modifier.size(14.dp)
                             )
+                            Spacer(Modifier.width(2.dp))
                             Text(
-                                text = "${streak.currentStreak}/$targetDay",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = RepColors.TextPrimary
+                                text = "${streak.freezeDaysRemaining}",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = RepColors.KineticCyan
                             )
                         }
                     }
@@ -248,148 +164,215 @@ fun HomeScreen(
             }
         }
 
-        // Smart Daily Protocol Hero Card
+        // Gravl-inspired "This Week" Segmented Progress Strip
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "This Week",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = RepColors.TextPrimary
+                    )
+                    Text(
+                        text = "$thisWeekDone of 5 completed",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = RepColors.TextSecondary
+                    )
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    for (i in 0 until 5) {
+                        val filled = i < thisWeekDone
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(5.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(if (filled) RepColors.VoltLime else RepColors.SurfaceElevated)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Dominant Gravl-inspired Hero "NEXT WORKOUT" Card with Live 3D Backdrop & Recovery/Gear Ring
         uiState.smartDailyPlan?.let { smartPlan ->
+            val heroExerciseId = smartPlan.items.firstOrNull()?.exerciseId ?: "bodyweight_squat"
+            val targetDay = nextGear?.unlockDay ?: 90
+            val ringProgress = (streak.currentStreak.toFloat() / targetDay.toFloat()).coerceIn(0.06f, 1f)
+
             item {
                 Surface(
                     shape = RoundedCornerShape(24.dp),
                     color = RepColors.Carbon,
-                    border = BorderStroke(1.dp, RepColors.VoltLime.copy(alpha = 0.45f)),
-                    modifier = Modifier.fillMaxWidth()
+                    border = BorderStroke(1.dp, RepColors.GlassBorder),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(330.dp)
+                        .clickable { onStartWorkout(smartPlan) }
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(RepColors.VoltLimeDim.copy(alpha = 0.42f), RepColors.Carbon)
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        // Live looping 3D athlete showcase as hero background
+                        ExerciseVideoPlayer(
+                            exerciseId = heroExerciseId,
+                            showTapPauseOverlay = false,
+                            modifier = Modifier.fillMaxSize()
+                        )
+
+                        // Deep midnight navy editorial gradient scrim
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        0.0f to RepColors.Midnight.copy(alpha = 0.55f),
+                                        0.38f to RepColors.Midnight.copy(alpha = 0.25f),
+                                        0.68f to RepColors.Midnight.copy(alpha = 0.88f),
+                                        1.0f to RepColors.Midnight.copy(alpha = 0.98f)
+                                    )
                                 )
-                            )
-                            .padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
+                        )
+
+                        // Top overlay controls
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = RepColors.VoltLime
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.AutoAwesome,
-                                    contentDescription = null,
-                                    tint = RepColors.VoltLime,
-                                    modifier = Modifier.size(18.dp)
-                                )
                                 Text(
-                                    text = "DAILY SMART PROTOCOL",
+                                    text = "NEXT WORKOUT",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = RepColors.VoltLime
+                                    color = RepColors.Obsidian,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                                 )
                             }
-                            IconButton(
-                                onClick = onShuffleSmartWorkout,
-                                modifier = Modifier.size(32.dp)
+
+                            Surface(
+                                shape = CircleShape,
+                                color = RepColors.Obsidian.copy(alpha = 0.65f),
+                                modifier = Modifier.size(38.dp)
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Refresh,
-                                    contentDescription = "Shuffle protocol",
-                                    tint = RepColors.TextSecondary
-                                )
+                                IconButton(onClick = onShuffleSmartWorkout) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Refresh,
+                                        contentDescription = "Shuffle workout",
+                                        tint = RepColors.TextPrimary,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
                             }
                         }
 
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        // Bottom anchored title, gear ring, and Start CTA
+                        Column(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .fillMaxWidth()
+                                .padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text(
+                                text = "${smartPlan.focusTag.uppercase()} • AI CAMERA READY",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = RepColors.VoltLime
+                            )
                             Text(
                                 text = smartPlan.title,
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = RepColors.TextPrimary
                             )
                             Text(
-                                text = "${smartPlan.estimatedMinutes} min • ${smartPlan.items.size} 3D Exercises • AI Camera Ready",
+                                text = "${smartPlan.estimatedMinutes} mins • ${smartPlan.items.size} exercises",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = RepColors.TextSecondary
                             )
-                        }
 
-                        // Preview 3D WebP strip
-                        LazyRow(
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            items(smartPlan.items, key = { it.exerciseId }) { target ->
-                                val ex = uiState.catalog.getById(target.exerciseId)
-                                if (ex != null) {
-                                    Column(
-                                        modifier = Modifier
-                                            .width(96.dp)
-                                            .clickable { onOpenExercise(ex) },
-                                        horizontalAlignment = Alignment.CenterHorizontally
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                // Embedded Recovery / Gear Milestone Ring (Gravl style)
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier.size(34.dp),
+                                        contentAlignment = Alignment.Center
                                     ) {
-                                        ExerciseWebpThumb(
-                                            exerciseId = ex.id,
-                                            contentDescription = ex.name,
-                                            cornerRadius = 14.dp,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(64.dp)
-                                        )
-                                        Spacer(Modifier.height(4.dp))
+                                        Canvas(modifier = Modifier.fillMaxSize()) {
+                                            drawArc(
+                                                color = RepColors.SurfaceElevated,
+                                                startAngle = 0f,
+                                                sweepAngle = 360f,
+                                                useCenter = false,
+                                                style = Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round)
+                                            )
+                                            drawArc(
+                                                color = RepColors.Emerald,
+                                                startAngle = -90f,
+                                                sweepAngle = 360f * ringProgress,
+                                                useCenter = false,
+                                                style = Stroke(width = 3.5.dp.toPx(), cap = StrokeCap.Round)
+                                            )
+                                        }
                                         Text(
-                                            text = ex.name,
+                                            text = "${streak.currentStreak}",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = RepColors.TextSecondary,
+                                            color = RepColors.TextPrimary
+                                        )
+                                    }
+                                    Column {
+                                        Text(
+                                            text = nextGear?.title ?: "All Gear Unlocked",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = RepColors.TextPrimary,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
+                                        Text(
+                                            text = "Day ${streak.currentStreak} / $targetDay milestone",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = RepColors.Emerald
+                                        )
                                     }
                                 }
-                            }
-                        }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Button(
-                                onClick = { onStartWorkout(smartPlan) },
-                                shape = RoundedCornerShape(16.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = RepColors.VoltLime,
-                                    contentColor = RepColors.Obsidian
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(52.dp)
-                            ) {
-                                Icon(Icons.Rounded.PlayArrow, contentDescription = null)
-                                Spacer(Modifier.width(6.dp))
-                                Text("Start Workout", fontWeight = FontWeight.ExtraBold)
-                            }
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = RepColors.SurfaceElevated,
-                                border = BorderStroke(1.dp, RepColors.KineticCyan.copy(alpha = 0.5f)),
-                                modifier = Modifier
-                                    .height(52.dp)
-                                    .clickable { onOpenAiCoach() }
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp),
-                                    verticalAlignment = Alignment.CenterVertically
+                                Surface(
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = RepColors.VoltLime
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Bolt,
-                                        contentDescription = null,
-                                        tint = RepColors.KineticCyan
-                                    )
-                                    Spacer(Modifier.width(4.dp))
-                                    Text(
-                                        text = "AI Coach",
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = RepColors.KineticCyan
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.PlayArrow,
+                                            contentDescription = null,
+                                            tint = RepColors.Obsidian,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(
+                                            text = "Start",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = RepColors.Obsidian
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -398,11 +381,68 @@ fun HomeScreen(
             }
         }
 
-        // Category Quick Jump
+        // Gravl-inspired "Feeling like something different?" Quick-Action Tile Row
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    text = "Feeling like something different?",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = RepColors.TextPrimary
+                )
+
+                val hiitPlan = uiState.builtInPrograms.firstOrNull { it.id == "prog_hiit_inferno" }
+                val mobilityPlan = uiState.builtInPrograms.firstOrNull { it.id == "prog_mobility_reset" }
+
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    item {
+                        QuickActionSquareTile(
+                            title = "AI Pose\nCoach",
+                            icon = Icons.Rounded.Bolt,
+                            badgeColor = RepColors.Violet,
+                            onClick = onOpenAiCoach
+                        )
+                    }
+                    item {
+                        QuickActionSquareTile(
+                            title = "HIIT\nInferno",
+                            icon = Icons.Rounded.DirectionsRun,
+                            badgeColor = RepColors.Emerald,
+                            onClick = { hiitPlan?.let(onStartWorkout) }
+                        )
+                    }
+                    item {
+                        QuickActionSquareTile(
+                            title = "Mobility\nReset",
+                            icon = Icons.Rounded.SelfImprovement,
+                            badgeColor = RepColors.KineticCyan,
+                            onClick = { mobilityPlan?.let(onStartWorkout) }
+                        )
+                    }
+                    item {
+                        QuickActionSquareTile(
+                            title = "Custom\nBuilder",
+                            icon = Icons.Rounded.Build,
+                            badgeColor = RepColors.SolarAmber,
+                            onClick = onOpenBuilder
+                        )
+                    }
+                    item {
+                        QuickActionSquareTile(
+                            title = "Shuffle\nMix",
+                            icon = Icons.Rounded.AutoAwesome,
+                            badgeColor = RepColors.PulseCoral,
+                            onClick = onShuffleSmartWorkout
+                        )
+                    }
+                }
+            }
+        }
+
+        // Browse by Category quick chips
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "EXPLORE 158 3D MOVEMENTS",
+                    text = "158 3D EXERCISES BY FOCUS",
                     style = MaterialTheme.typography.labelSmall,
                     color = RepColors.TextSecondary
                 )
@@ -410,21 +450,24 @@ fun HomeScreen(
                     items(uiState.catalog.categories) { category ->
                         val count = uiState.catalog.exercises.count { it.category == category }
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = RepColors.SurfaceElevated,
+                            shape = RoundedCornerShape(14.dp),
+                            color = RepColors.Carbon,
                             border = BorderStroke(1.dp, RepColors.GlassBorder),
                             modifier = Modifier.clickable { onBrowseCategory(category) }
                         ) {
-                            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-                                Text(
-                                    text = category,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = RepColors.TextPrimary
-                                )
-                                Text(
-                                    text = "$count exercises",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = RepColors.VoltLime
+                            Row(
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Column {
+                                    Text(category, style = MaterialTheme.typography.titleMedium, color = RepColors.TextPrimary)
+                                    Text("$count moves", style = MaterialTheme.typography.labelSmall, color = RepColors.VoltLime)
+                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = RepColors.TextSecondary
                                 )
                             }
                         }
@@ -433,7 +476,7 @@ fun HomeScreen(
             }
         }
 
-        // Curated Programs Deck
+        // Curated Programs
         item {
             Text(
                 text = "FEATURED PROGRAMS",
@@ -453,9 +496,54 @@ fun HomeScreen(
 }
 
 @Composable
+private fun QuickActionSquareTile(
+    title: String,
+    icon: ImageVector,
+    badgeColor: Color,
+    onClick: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = RepColors.Carbon,
+        border = BorderStroke(1.dp, RepColors.GlassBorder),
+        modifier = Modifier
+            .size(112.dp)
+            .clickable { onClick() }
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Surface(
+                shape = CircleShape,
+                color = badgeColor,
+                modifier = Modifier.size(38.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = RepColors.TextPrimary,
+                maxLines = 2
+            )
+        }
+    }
+}
+
+@Composable
 fun ProgramDeckCard(
     plan: WorkoutPlan,
-    catalog: com.repunlock.shared.catalog.ExerciseCatalog,
+    catalog: ExerciseCatalog,
     onStart: () -> Unit
 ) {
     val accent = runCatching {

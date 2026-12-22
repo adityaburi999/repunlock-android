@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,18 +13,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoGraph
+import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.ViewModule
+import androidx.compose.material.icons.rounded.ViewList
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,18 +58,18 @@ import com.repunlock.shared.model.Exercise
 import com.repunlock.shared.model.WorkoutPlan
 
 private enum class RootTab(val label: String, val icon: ImageVector) {
-    TODAY("Today", Icons.Rounded.Home),
-    LIBRARY("Library", Icons.Rounded.ViewModule),
+    TODAY("Home", Icons.Rounded.Home),
+    LIBRARY("Library", Icons.Rounded.ViewList),
     AI_COACH("AI Coach", Icons.Rounded.Bolt),
     TRAIN("Train", Icons.Rounded.FitnessCenter),
-    PROGRESS("Progress", Icons.Rounded.AutoGraph)
+    PROGRESS("Body", Icons.Rounded.AccessibilityNew)
 }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#090B10")),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#090B10"))
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#0D1321")),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#0D1321"))
         )
         super.onCreate(savedInstanceState)
         setContent {
@@ -89,7 +91,7 @@ private fun RepUnlockRootApp(viewModel: AppViewModel = viewModel()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(RepColors.Obsidian),
+                .background(RepColors.Midnight),
             contentAlignment = Alignment.Center
         ) {
             Column(
@@ -144,7 +146,7 @@ private fun RepUnlockRootApp(viewModel: AppViewModel = viewModel()) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(RepColors.Obsidian)
+            .background(RepColors.Midnight)
             .statusBarsPadding()
     ) {
         when (currentTab) {
@@ -162,6 +164,9 @@ private fun RepUnlockRootApp(viewModel: AppViewModel = viewModel()) {
                     val fallback = uiState.catalog.getById("bodyweight_squat")
                         ?: uiState.catalog.exercises.first()
                     liveCoachExercise = fallback
+                },
+                onOpenBuilder = {
+                    currentTab = RootTab.TRAIN
                 }
             )
 
@@ -201,75 +206,81 @@ private fun RepUnlockRootApp(viewModel: AppViewModel = viewModel()) {
             )
         }
 
-        // Floating Translucent Obsidian Bottom Dock
+        // Gravl / Fitbod-inspired Sleek Edge-to-Edge Bottom Navigation with Pill Icon Highlight
         Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = RepColors.Carbon.copy(alpha = 0.95f),
-            border = BorderStroke(1.dp, RepColors.GlassBorder),
-            tonalElevation = 12.dp,
+            color = RepColors.Midnight.copy(alpha = 0.98f),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RootTab.entries.forEach { tab ->
-                    val selected = tab == currentTab
-                    val isAiButton = tab == RootTab.AI_COACH
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(
-                                when {
+            Column(modifier = Modifier.navigationBarsPadding()) {
+                HorizontalDivider(color = RepColors.Hairline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(64.dp)
+                        .padding(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceAround,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RootTab.entries.forEach { tab ->
+                        val selected = tab == currentTab
+                        val isAiButton = tab == RootTab.AI_COACH
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable {
+                                    if (isAiButton) {
+                                        liveCoachExercise = uiState.catalog.getById("bodyweight_squat")
+                                            ?: uiState.catalog.exercises.first()
+                                    } else {
+                                        currentTab = tab
+                                    }
+                                }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(
+                                        when {
+                                            isAiButton -> RepColors.VoltLime
+                                            selected -> RepColors.PillActive
+                                            else -> Color.Transparent
+                                        }
+                                    )
+                                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = tab.icon,
+                                    contentDescription = tab.label,
+                                    tint = when {
+                                        isAiButton -> RepColors.Obsidian
+                                        selected -> RepColors.TextPrimary
+                                        else -> RepColors.TextMuted
+                                    },
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                            Text(
+                                text = tab.label,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = when {
                                     isAiButton -> RepColors.VoltLime
-                                    selected -> RepColors.SurfaceElevated
-                                    else -> androidx.compose.ui.graphics.Color.Transparent
+                                    selected -> RepColors.TextPrimary
+                                    else -> RepColors.TextMuted
                                 }
                             )
-                            .clickable {
-                                if (isAiButton) {
-                                    liveCoachExercise = uiState.catalog.getById("bodyweight_squat")
-                                        ?: uiState.catalog.exercises.first()
-                                } else {
-                                    currentTab = tab
-                                }
-                            }
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Icon(
-                            imageVector = tab.icon,
-                            contentDescription = tab.label,
-                            tint = when {
-                                isAiButton -> RepColors.Obsidian
-                                selected -> RepColors.VoltLime
-                                else -> RepColors.TextSecondary
-                            },
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Text(
-                            text = tab.label,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = when {
-                                isAiButton -> RepColors.Obsidian
-                                selected -> RepColors.VoltLime
-                                else -> RepColors.TextMuted
-                            }
-                        )
+                        }
                     }
                 }
             }
         }
     }
 
-    // Studio Exercise Modal Sheet
     val sheetExercise = uiState.selectedExerciseForSheet
     if (sheetExercise != null) {
         StudioExerciseSheet(
